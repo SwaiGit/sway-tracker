@@ -315,7 +315,7 @@ button, input, textarea, select {
 
 /* Unified 3-app nav */
 .sway-nav { display: flex; align-items: center; gap: 18px; }
-.sway-nav .app-nav-link.is-active { color: var(--blue); opacity: 1; }
+.sway-nav .app-nav-link.is-active { color: #2db7c3; opacity: 1; }
 
 .eyebrow {
   display: inline-block;
