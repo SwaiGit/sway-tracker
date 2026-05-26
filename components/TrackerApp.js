@@ -692,7 +692,11 @@ export default function TrackerApp({ user }) {
             <div className="header-left">
               <div className="header-brand">
                 <div>
-                  <a className="eyebrow app-nav-link" href="https://intention-space.vercel.app">Go to Intentions</a>
+                  <nav className="sway-nav">
+                    <a className="eyebrow app-nav-link is-active" href="https://sway-tracker.vercel.app">Tasks</a>
+                    <a className="eyebrow app-nav-link" href="https://intention-space.vercel.app">Intentions</a>
+                    <a className="eyebrow app-nav-link" href="https://intention-space.vercel.app/scorecard">Scorecard</a>
+                  </nav>
                   <h1 className="header-title">Task Tracker</h1>
                 </div>
               </div>

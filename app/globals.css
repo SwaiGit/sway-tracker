@@ -313,6 +313,10 @@ button, input, textarea, select {
   opacity: 0.7;
 }
 
+/* Unified 3-app nav */
+.sway-nav { display: flex; align-items: center; gap: 18px; }
+.sway-nav .app-nav-link.is-active { color: var(--blue); opacity: 1; }
+
 .eyebrow {
   display: inline-block;
   color: var(--gold);
