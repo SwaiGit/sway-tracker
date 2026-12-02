@@ -596,6 +596,62 @@ button, input, textarea, select {
   color: #b83232;
 }
 
+.pw-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(13, 68, 87, 0.35);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.pw-modal {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+}
+.pw-modal-title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.pw-modal .auth-input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.pw-modal-msg {
+  font-size: 0.8rem;
+  color: #b83232;
+  margin: 2px 0 8px;
+}
+.pw-modal-msg.ok {
+  color: var(--success);
+}
+.pw-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.pw-modal-actions .auth-btn {
+  width: auto;
+  padding: 10px 22px;
+}
+.pw-modal-cancel {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
 .avatar-menu {
   position: absolute;
   top: calc(100% + 8px);

@@ -72,6 +72,9 @@ export default function LoginPage() {
         </form>
 
         <p className="auth-switch">
+          <Link href="/forgot-password">Forgot password?</Link>
+        </p>
+        <p className="auth-switch">
           Don&apos;t have an account?{' '}
           <Link href="/signup">Sign up</Link>
         </p>

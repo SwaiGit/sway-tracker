@@ -30,6 +30,13 @@ export async function middleware(request) {
   const { data: { user } } = await supabase.auth.getUser()
 
   const url = request.nextUrl.clone()
+
+  // Auth email links can fall back to the site root with ?code= —
+  // forward them to the callback handler so the sign-in completes.
+  if (url.pathname === '/' && url.searchParams.has('code')) {
+    url.pathname = '/auth/callback'
+    return NextResponse.redirect(url)
+  }
   const isAuthRoute = url.pathname.startsWith('/login') || url.pathname.startsWith('/signup')
   const isAppRoute = url.pathname === '/' || url.pathname.startsWith('/app')
 

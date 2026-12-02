@@ -126,6 +126,10 @@ export default function TrackerApp({ user }) {
   const [editingSectionTask, setEditingSectionTask] = useState(null)
   const [mobileTab, setMobileTab] = useState('today')
   const [avatarOpen, setAvatarOpen] = useState(false)
+  const [pwModalOpen, setPwModalOpen] = useState(false)
+  const [pwFields, setPwFields] = useState({ password: '', confirm: '' })
+  const [pwMessage, setPwMessage] = useState(null)
+  const [pwSaving, setPwSaving] = useState(false)
   const avatarRef = useRef(null)
 
   useEffect(() => {
@@ -620,6 +624,24 @@ export default function TrackerApp({ user }) {
     })
   }
 
+  async function handleChangePassword(e) {
+    e.preventDefault()
+    setPwMessage(null)
+    if (pwFields.password !== pwFields.confirm) {
+      setPwMessage({ ok: false, text: 'Passwords do not match.' })
+      return
+    }
+    setPwSaving(true)
+    const { error } = await supabase.auth.updateUser({ password: pwFields.password })
+    setPwSaving(false)
+    if (error) {
+      setPwMessage({ ok: false, text: error.message })
+    } else {
+      setPwMessage({ ok: true, text: 'Password updated ✓' })
+      setTimeout(() => setPwModalOpen(false), 1200)
+    }
+  }
+
   async function signOut() {
     await supabase.auth.signOut()
     router.push('/login')
@@ -671,12 +693,60 @@ export default function TrackerApp({ user }) {
         {avatarOpen && (
           <div className="avatar-menu" role="menu">
             <div className="avatar-menu-name">{displayName}</div>
+            <button
+              className="avatar-menu-item"
+              role="menuitem"
+              onClick={() => { setAvatarOpen(false); setPwModalOpen(true); setPwFields({ password: '', confirm: '' }); setPwMessage(null) }}
+              type="button"
+            >
+              Change password
+            </button>
             <button className="avatar-menu-item" role="menuitem" onClick={signOut} type="button">
               Sign out
             </button>
           </div>
         )}
       </div>
+
+      {/* Change password modal */}
+      {pwModalOpen && (
+        <div className="pw-modal-overlay" onClick={e => { if (e.target === e.currentTarget) setPwModalOpen(false) }}>
+          <div className="pw-modal" role="dialog" aria-label="Change password">
+            <h3 className="pw-modal-title">Change password</h3>
+            <form onSubmit={handleChangePassword}>
+              <input
+                className="auth-input"
+                type="password"
+                placeholder="New password"
+                autoComplete="new-password"
+                minLength={6}
+                value={pwFields.password}
+                onChange={e => setPwFields(f => ({ ...f, password: e.target.value }))}
+                required
+              />
+              <input
+                className="auth-input"
+                type="password"
+                placeholder="Confirm new password"
+                autoComplete="new-password"
+                minLength={6}
+                value={pwFields.confirm}
+                onChange={e => setPwFields(f => ({ ...f, confirm: e.target.value }))}
+                required
+              />
+              {pwMessage && (
+                <p className={`pw-modal-msg${pwMessage.ok ? ' ok' : ''}`}>{pwMessage.text}</p>
+              )}
+              <div className="pw-modal-actions">
+                <button type="button" className="pw-modal-cancel" onClick={() => setPwModalOpen(false)}>Cancel</button>
+                <button type="submit" className="auth-btn" disabled={pwSaving}>
+                  {pwSaving ? 'Saving…' : 'Save'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Save status — only visible when saving or errored */}
       {saveStatus !== 'idle' && (

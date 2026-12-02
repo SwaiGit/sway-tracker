@@ -16,9 +16,18 @@ export default function SignupPage() {
   const [done, setDone] = useState(false)
   const router = useRouter()
 
+  const ALLOWED_DOMAINS = ['swayproducts.com', 'swayinc.ca']
+
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
+
+    const domain = email.trim().toLowerCase().split('@')[1]
+    if (!ALLOWED_DOMAINS.includes(domain)) {
+      setError('Sign-ups are limited to Sway team email addresses. Ask Swai if you need access.')
+      return
+    }
+
     setLoading(true)
     const supabase = createClient()
 
